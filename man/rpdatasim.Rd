@@ -1,66 +1,46 @@
 \name{rpdatasim}
 \alias{rpdatasim}
-\title{
-%%  ~~function to do ... ~~
-}
+\title{Simulating data, shaped into a matrix}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
+This is a wrapper function for simulating data that have the correct structure for further processing with
+\code{\link{rpdataboot}}.
 }
+
 \usage{
 rpdatasim(n, replications, rdist, ...)
 }
-%- maybe also 'usage' for other objects documented here.
+
 \arguments{
-  \item{n}{
-%%     ~~Describe \code{n} here~~
-}
-  \item{replications}{
-%%     ~~Describe \code{replications} here~~
-}
-  \item{rdist}{
-%%     ~~Describe \code{rdist} here~~
-}
-  \item{\dots}{
-%%     ~~Describe \code{\dots} here~~
-}
-}
-\details{
-%%  ~~ If necessary, more details than the description above ~~
-}
-\value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
-}
-\references{
-%% ~put references to the literature/web site here ~
-}
-\author{
-%%  ~~who you are~~
-}
-\note{
-%%  ~~further notes~~
+    \item{n}{The number of observations per sample}
+    \item{replications}{the number of samples/replications}
+    \item{rdist}{A function for simulating random variables}
+    \item{\dots}{Further arguments for \code{rdist}}
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+\details{
+}
+
+\value{
+A numeric matrix with \code{n} rows and \code{replications} columns.
+}
+
+\references{
+}
+
+\note{
+Typical choices for \code{rdist} are \code{\link[stats]{rexp}} or \code{\link[stats]{rlnorm}}.
+}
 
 \seealso{
-%% ~~objects to See Also as \code{\link{help}}, ~~~
+See \code{\link{rpdataconv}} for converting an existing dataset to a matrix, and
+\code{\link{rpdataboot}} for creating boostrap replications of such a data matrix.
 }
-\examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
 
-## The function is currently defined as
-function(n, replications, rdist, ...){
-    stopifnot(is.function(rdist), is.numeric(observations), is.numeric(replications))
-    matrix(data = rdist(observations * replications, ...), nrow = observations, ncol = replications)
-  }
+\examples{
+# Generate 5 independent samples of size 10 from
+# an exponential distribution with mean 10
+x <- rpdatasim(n = 10, replications = 5, rexp, rate = 1/10)
 }
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+
+\keyword{math}

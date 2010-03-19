@@ -1,99 +1,64 @@
 \name{rpdataboot}
 \alias{rpdataboot}
-\title{
-%%  ~~function to do ... ~~
-}
+\title{Creating bootstrap replications from an matrix of observations}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
+This function provides a simple way to create bootstrap replications of a dataset. The replication is either
+non-parametrical or parametrical (for exponential or logarithmic normal data).
 }
+
 \usage{
 rpdataboot(x, b, method = c("nonp", "exp", "lnorm"))
 }
-%- maybe also 'usage' for other objects documented here.
+
 \arguments{
-  \item{x}{
-%%     ~~Describe \code{x} here~~
-}
-  \item{b}{
-%%     ~~Describe \code{b} here~~
-}
-  \item{method}{
-%%     ~~Describe \code{method} here~~
-}
-}
-\details{
-%%  ~~ If necessary, more details than the description above ~~
-}
-\value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
-}
-\references{
-%% ~put references to the literature/web site here ~
-}
-\author{
-%%  ~~who you are~~
-}
-\note{
-%%  ~~further notes~~
+    \item{x}{A matrix containing numeric values}
+    \item{b}{The number of bootstrap replications}
+    \item{method}{The replication method applied to the data}
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+\details{
+The input matrix \code{x} is supposed to contain (independent) observations in each column. The bootstrap
+replication take this into account is done column-wise.
+
+Depending on how the boostrap replications are further processed, the boostrap resampling should be done
+either non-parametrically (\code{method = "nonp"}) or parametrically.
+
+In the non-parametrical case, the bootstrap replications are samples drawn from the empirical distribution of
+the original observation, this is equivalent to drawing with replacement.
+
+For the parametrical bootstrap replications there are currently two options: With \code{method = "exp"} each
+bootstrap replication is a vector simulated from an exponential distribution function whose parameter is
+estimated by the original observation. For \code{method = "lnorm"} the resampling is done by simulating from
+a logarithmic normal distribution whose log-mean and log-variance are estimated from the original observation.
+}
+
+\value{
+An array of dimension \code{c(dim(x), b)} containing column-wise bootstrap replications of \code{x}
+}
+
+\references{
+}
+
+\note{
+\code{NA}'s are propagated consistently. More precisely, only the non-\code{NA} values undergo the resampling
+and thus, missing values remain unchanged in the bootstrap replications.
+}
 
 \seealso{
-%% ~~objects to See Also as \code{\link{help}}, ~~~
+\code{\link{rpdataconv}} for creating a suitable data matrix from a list of observation vectors, and
+\code{\link{rpdatasim}} for creating such a matrix by simulation.
 }
+
 \examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
+# Generate a data matrix of 5 samples with 10 observations each.
+x <- matrix(rexp(50), nrow = 10, ncol = 5)
 
-## The function is currently defined as
-function(x, b, method = c("nonp", "exp", "lnorm")){
-    stopifnot(is.numeric(x), is.numeric(b), is.character(method))
+# Create (parametric) bootstrap replications
+x.boot.par <- rpdataboot(x, b = 50, method = "exp")
 
-    method <- match.arg(method)
-
-    x <- as.matrix(x)
-    dx <- dim(x)
-    xbad <- is.na(x) | is.nan(x) | is.infinite(x)
-    is.na(x) <- xbad
-
-    x.boot <- switch(
-        method,
-        nonp = apply(
-            X = array(x, dim = c(dx, b)),
-            MARGIN = c(2, 3),
-            FUN = function(arg){
-                ok.arg <- !is.na(arg)
-                arg[ok.arg] <- sample(x = arg[ok.arg], size = sum(ok.arg), replace = TRUE)
-                return(arg)
-            }
-        ),
-        exp = array(
-            data = rexp(
-                n = prod(dx, b),
-                rate = rep(1 / colMeans(x, na.rm = TRUE), times = b, each = dx[1])),
-            dim = c(dx, b)
-        ),
-        lnorm = array(
-            data = rlnorm(
-                n = prod(dx, b),
-                meanlog = rep(colMeans(lx <- log(x), na.rm = TRUE), times = b, each = dx[1]),
-                sdlog = rep(sd(lx, na.rm = TRUE), times = b, each = dx[1])
-            ),
-            dim = c(dx, b)
-        )
-    )
-
-    is.na(x.boot) <- array(xbad, dim = c(dx, b))
-    return(x.boot)
-  }
+# Create (non-parametric) bootstrap replications
+x.boot.nonp <- rpdataboot(x, b = 50, method = "nonp")
 }
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+
+\keyword{math}

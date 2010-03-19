@@ -1,76 +1,48 @@
 \name{rpdataconv}
 \alias{rpdataconv}
-\title{
-%%  ~~function to do ... ~~
-}
+\title{Convert a list of numerics to a matrix}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
+This function converts a list whose members are numeric vectors (possibly of different length) to a matrix.
 }
+
 \usage{
 rpdataconv(x)
 }
-%- maybe also 'usage' for other objects documented here.
+
 \arguments{
-  \item{x}{
-%%     ~~Describe \code{x} here~~
-}
-}
-\details{
-%%  ~~ If necessary, more details than the description above ~~
-}
-\value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
-}
-\references{
-%% ~put references to the literature/web site here ~
-}
-\author{
-%%  ~~who you are~~
-}
-\note{
-%%  ~~further notes~~
+    \item{x}{A list of numerics, a numeric vector or a matrix}
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+\details{
+If the list entries do not have the same length, the shorter elements are \emph{not} recycled, but filled with
+\code{NA} instead.
+}
+
+\value{
+A matrix whose columns contain the members of \code{x}.
+}
+
+\references{
+}
+
+\note{
+For consistency, \code{x} can also be a numeric vector or matrix. The return value is then the same as the one
+of \code{\link[base]{as.matrix}}.
+}
 
 \seealso{
-%% ~~objects to See Also as \code{\link{help}}, ~~~
+See \code{\link{rpdatasim}} for creating a similar data matrix with simulated data, and
+\code{\link{rpdataboot}} for creating boostrap replications of such a data matrix.
 }
-\examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
 
-## The function is currently defined as
-function(x){
-    stopifnot(all(sapply(x, is.numeric)))
-    if(is.vector(x) && !is.list(x)){
-        return(matrix(x, ncol = 1))
-    } else {
-        if(is.matrix(x)){
-            return(x)
-        } else {
-            x <- lapply(x, as.vector)
-            x.len <- sapply(x, length)
-            max.len <- max(x.len)
-            if(max.len == 1){
-                warning("All entries of x have length 1.")
-                x <- unlist(unname(x))
-                return(matrix(x, nrow = 1))
-            } else {
-                x.fill <- lapply(max.len - x.len, rep.int, x = NA)
-                x <- mapply(FUN = c, x, x.fill)
-                return(unname(as.matrix(as.data.frame(x))))
-            }
-        }
-    }
-  }
+\examples{
+# Gemerate samples of different size from an
+# exponential distribution with different parameters
+x <- list(rexp(10, 0.2), rexp(7, 0.1), rexp(12, 0.5))
+
+# Write x into a matrix that can be further processed
+x.rp <- rpdataconv(x)
 }
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+
+\keyword{math}
