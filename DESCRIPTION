@@ -1,0 +1,10 @@
+Package: bootruin
+Type: Package
+Title: A bootstrap test for the probability of ruin in the classical risk process
+Version: 1.0.123
+Date: 2010-03-16
+Author: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>
+Maintainer: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>
+Description: This package provides a framework for a bootstrap test of ruin probability in the classical (compound Poisson) risk process and some procedures for comparing the performance of the bootstrap test and one using Normal approximation.
+License: LGPL-2
+LazyLoad: yes
