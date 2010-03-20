@@ -1,205 +1,54 @@
 \name{ruinprob}
 \alias{ruinprob}
-\title{
-%%  ~~function to do ... ~~
-}
+\title{The probability of ruin in the classical risk process}
+
 \description{
-%%  ~~ A concise (1-5 lines) description of what the function does. ~~
 }
+
 \usage{
 ruinprob(x, param.list, compmethod = c("dg", "exp"), flmethod = c("nonp", "exp", "lnorm", "custom"), reserve, loading, fl = NA, interval = 0.5, ...)
 }
-%- maybe also 'usage' for other objects documented here.
+
 \arguments{
-  \item{x}{
-%%     ~~Describe \code{x} here~~
-}
-  \item{param.list}{
-%%     ~~Describe \code{param.list} here~~
-}
-  \item{compmethod}{
-%%     ~~Describe \code{compmethod} here~~
-}
-  \item{flmethod}{
-%%     ~~Describe \code{flmethod} here~~
-}
-  \item{reserve}{
-%%     ~~Describe \code{reserve} here~~
-}
-  \item{loading}{
-%%     ~~Describe \code{loading} here~~
-}
-  \item{fl}{
-%%     ~~Describe \code{fl} here~~
-}
-  \item{interval}{
-%%     ~~Describe \code{interval} here~~
-}
-  \item{\dots}{
-%%     ~~Describe \code{\dots} here~~
-}
-}
-\details{
-%%  ~~ If necessary, more details than the description above ~~
-}
-\value{
-%%  ~Describe the value returned
-%%  If it is a LIST, use
-%%  \item{comp1 }{Description of 'comp1'}
-%%  \item{comp2 }{Description of 'comp2'}
-%% ...
-}
-\references{
-%% ~put references to the literature/web site here ~
-}
-\author{
-%%  ~~who you are~~
-}
-\note{
-%%  ~~further notes~~
+    \item{x}{}
+    \item{param.list}{}
+    \item{compmethod}{}
+    \item{flmethod}{}
+    \item{reserve}{}
+    \item{loading}{}
+    \item{fl}{}
+    \item{interval}{}
+    \item{\dots}{}
 }
 
-%% ~Make other sections like Warning with \section{Warning }{....} ~
+\details{
+}
+
+\value{
+}
+
+\references{
+}
+
+\note{
+If an option is given both explicitly and as part of the \code{param.list} argument, then the value given
+explicitly takes precedence. This way the parameter list, saved as a variable, can be reused, but
+modifications of one or more parameter values are still possible.
+}
 
 \seealso{
-%% ~~objects to See Also as \code{\link{help}}, ~~~
 }
+
 \examples{
-##---- Should be DIRECTLY executable !! ----
-##-- ==>  Define data, use random,
-##--	or do  help(data=index)  for the standard data sets.
+# Claims have an exponential distribution with mean 10
+x <- rexp(10, 0.1)
+print(x)
 
-## The function is currently defined as
-function(x, param.list, compmethod = c("dg", "exp"), flmethod = c("nonp", "exp", "lnorm", "custom"), reserve, loading, fl = NA, interval = 0.5, ...){
-    stopifnot(is.numeric(x))
+# The estimated probability of ruin
+ruinprob(x, reserve = 100, loading = 0.2, interval = 0.25)
 
-    if(!missing(param.list)){
-        stopifnot(is.list(param.list))
-        listcont <- names(param.list)
-        if(missing(compmethod) && "compmethod" \%in\% listcont){
-            compmethod <- param.list$compmethod
-        }
-        if(missing(flmethod) && "flmethod" \%in\% listcont){
-            flmethod <- param.list$flmethod
-        }
-        if(missing(reserve) && "reserve" \%in\% listcont){
-            reserve <- param.list$reserve
-        }
-        if(missing(loading) && "loading" \%in\% listcont){
-            loading <- param.list$loading
-        }
-        if(missing(fl) && "fl" \%in\% listcont){
-            fl <- param.list$fl
-        }
-        if(missing(interval) && "interval" \%in\% listcont){
-            interval <- param.list$interval
-        }
-    }
-    
-    stopifnot(reserve >= 0, loading >= 0, interval > 0)
-
-
-    if(is.array(x)){
-        apply(
-            X = x,
-            MARGIN = 2:length(dim(x)),
-            FUN = ruinprob,
-            compmethod = compmethod,
-            flmethod = flmethod,
-            reserve = reserve,
-            loading = loading,
-            interval = interval,
-            fl = fl,
-            ...
-        )
-    } else {
-        x <- as.vector(x)
-        bad <- is.na(x) | is.nan(x) | is.infinite(x)
-        x <- x[!bad]
-
-        compmethod <- match.arg(compmethod)
-        flmethod <- match.arg(flmethod)
-
-        if(flmethod == "custom"){
-            stopifnot(is.function(fl))
-        } else {
-            if(is.function(fl)){
-                warning(paste("The option 'fl' is ignored for this method (flmethod = '", flmethod, "').", sep = ""))
-            }
-        }
-
-        switch(compmethod,
-            exp = 1 / (1 + loading) * exp(-reserve * loading / (mean(x) * (1 + loading))),
-            dg  = {
-                psi.0 <- 1 / (1 + loading)
-                num <- floor(reserve / interval) + 1
-
-                if(flmethod == "lnorm"){
-                    lx <- log(x)
-                    mymu <- mean(lx)
-                    mysigma <- sd(lx)
-                    myseq <- seq(from = 0, by = interval, length = num)
-                } else {
-                    myseq <- seq(from = 0, by = interval, length = num + 1)
-                }
-
-                h.l <- switch(
-                    flmethod,
-                    nonp = diff(sapply(
-                        X = myseq,
-                        FUN = function(myarg){
-                            sum(pmin(myarg, x))
-                        }
-                    ) / sum(x)),
-                    exp = diff(pexp(myseq, rate = 1 / mean(x), lower.tail = TRUE, log.p = FALSE)),
-                    lnorm = sapply(X = myseq, FUN = function(x){
-                        integrate(
-                            f = stats::plnorm,
-                            lower = x,
-                            upper = x + interval,
-                            meanlog = mymu,
-                            sdlog = mysigma,
-                            lower.tail = FALSE
-                        )$value * exp(- mymu - mysigma^2 / 2)
-                    }),
-                    custom = diff(sapply(myseq, fl, ...))
-                )
-
-                h.u <- c(0, h.l)
-
-                f.l <- numeric(num)
-                f.u <- numeric(num)
-
-                f.l[1] <- (1 - psi.0)/(1 - psi.0 * h.l[1])
-                f.u[1] <- 1 - psi.0
-
-                if(reserve < interval){
-                    if(reserve == 0){
-                        lower.limit <- psi.0
-                        upper.limit <- psi.0
-                    } else {
-                        lower.limit <- 1 - f.l[1]
-                        upper.limit <- psi.0
-                    }
-                } else {
-                    fac.l <- psi.0 / (1 - psi.0 * h.l[1])
-
-                    for(i in 2:num){
-                        f.l[i] <- h.l[2:i] \%*\% f.l[(i-1):1] * fac.l
-                        f.u[i] <- h.u[2:i] \%*\% f.u[(i-1):1] * psi.0
-                    }
-
-                    lower.limit <- max(0, min(1 - sum(head(f.l, -1)), 1))
-                    upper.limit <- max(0, min(1 - sum(f.u), 1))
-                }
-
-                return(mean(c(lower.limit, upper.limit)))
-            }
-        )
-    }
-  }
+# The true probability of ruin of the risk process
+ruinprob(10, reserve = 100, loading = 0.2, flmethod = 'exp', compmethod = 'exp')
 }
-% Add one or more standard keywords, see file 'KEYWORDS' in the
-% R documentation directory.
-\keyword{ ~kwd1 }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
+
+\keyword{math}

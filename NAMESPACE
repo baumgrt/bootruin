@@ -1,2 +1,11 @@
-#export()
+export(
+    pvaldens,
+    pvaldistance,
+    rpdataboot,
+    rpdataconv,
+    rpjack,
+    rppvalue,
+    rpteststat,
+    ruinprob
+)
 import(stats)
