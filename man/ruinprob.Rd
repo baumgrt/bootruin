@@ -3,6 +3,8 @@
 \title{The probability of ruin in the classical risk process}
 
 \description{
+This function calculates or estimates the probability of ruin in the classical (compund Poisson) risk process
+using several different methods.
 }
 
 \usage{
@@ -10,27 +12,43 @@ ruinprob(x, param.list, compmethod = c("dg", "exp"), flmethod = c("nonp", "exp",
 }
 
 \arguments{
-    \item{x}{}
-    \item{param.list}{}
-    \item{compmethod}{}
-    \item{flmethod}{}
-    \item{reserve}{}
-    \item{loading}{}
-    \item{fl}{}
-    \item{interval}{}
-    \item{\dots}{}
+    \item{x}{A vector, matrix or array of individual claims}
+    \item{param.list}{A list of parameters, it might contain any of the arguments except \code{x} and \code{\dots}}
+    \item{compmethod}{Determines the algorithm/method for the computation}
+    \item{flmethod}{If \code{compmethod = "dg"}, this parameter determines what cumulative probability
+    distribution is used for the increments of the maximal ladder heights, see also Details and References}
+    \item{reserve}{The initial surplus}
+    \item{loading}{The relative security loading}
+    \item{fl}{A custom cumulative probability distribution for the maximal ladder heights. This needs only to
+    be specified if \code{flmethod = "custom"}.
+    \item{interval}{The precision (interval width for the discretization) used if \code{compmethod = "dg"},
+    see Details and References}
+    \item{\dots}{Additional arguments that might be passed on to \code{fl}}
 }
 
 \details{
+The classical risk process, also called Cramér-Lundberg risk process, is a stochastic model for ...
+
+Currently there are two options for the \code{compmethod} argument. If \code{compmethod = "exp"}, the claims
+are assumed to be from an exponential distribution. In that case, the probability of ruin is given by the
+formula
 }
 
 \value{
+The estimated or calculated probability of ruin. The shape and dimension of the output depends on the
+specifics of the claim data \code{x}. If \code{x} is a vector, the output is a single numeric value. In
+general, the dimension of the output is one less than that of \code{x}. More precisely, if \code{x} is an
+array, then the output value is an array of dimension \code{dim(x)[-1]}, see Note.
 }
 
 \references{
+Dufresne, F. and Gerber, H.-U. (1990) \emph{}.
 }
 
 \note{
+If \code{x} is an array rather than a vector, the function act as if it was called through
+\code{\link[base]{apply}} with \code{MARGIN = 2:length(dim(x))}
+
 If an option is given both explicitly and as part of the \code{param.list} argument, then the value given
 explicitly takes precedence. This way the parameter list, saved as a variable, can be reused, but
 modifications of one or more parameter values are still possible.
