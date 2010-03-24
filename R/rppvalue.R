@@ -13,8 +13,11 @@ rppvalue <- function(x, method = c("bootstrap", "normal"), x.boot){
             if(!is.matrix(x)){
                 x <- matrix(x, nrow = 1)
             }
+            if(!is.matrix(x.boot)){
+                x.boot <- matrix(x.boot, nrow = 1)
+            }
             x <- array(x, dim = c(dim(x), dim(x.boot)[2]))
-            return(rowMeans(sweep(x, 2:3, x.boot, ">="), dim = 2))
+            return(drop(rowMeans(sweep(x, 2:3, x.boot, ">="), dim = 2)))
         }
     )
 }

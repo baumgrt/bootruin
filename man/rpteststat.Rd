@@ -21,9 +21,6 @@ rpteststat(x, x.null, se)
 \value{
 }
 
-\references{
-}
-
 \note{
 }
 
@@ -33,4 +30,5 @@ rpteststat(x, x.null, se)
 \examples{
 }
 
-\keyword{math}
+\keyword{htest}
+\keyword{nonparametric}

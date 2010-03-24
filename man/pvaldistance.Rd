@@ -21,14 +21,11 @@ pvaldistance(x, method = c("ks", "cvm"), dist.to = c("uniform"))
 \details{
 \code{method = "ks"} gives the Kolmogorov-Smirnov distance.
 
-\code{method = "cvm"} gives the Cram\'er-von-Mises distance.
+\code{method = "cvm"} yields the Cram\'er-von-Mises criterion.
 }
 
 \value{
 A positive real number giving the distance measure.
-}
-
-\references{
 }
 
 \note{
@@ -38,9 +35,25 @@ interval, too.
 }
 
 \seealso{
+See \code{\link[stats]{ks.test}} for the Kolmogorov-Smirnov test.
 }
 
 \examples{
+# A sample from the standard uniform distribution
+x <- runif(100, 0, 1)
+
+# Distance to uniformity should be small
+pvaldistance(x, "ks")
+pvaldistance(x, "cvm")
+
+# A sample from the Beta(2, 7) distribution
+y <- rbeta(100, 2, 7)
+
+# Distance to uniformity should be much larger here
+pvaldistance(y, "ks")
+pvaldistance(y, "cvm")
 }
 
+\keyword{distribution}
 \keyword{math}
+\keyword{univar}

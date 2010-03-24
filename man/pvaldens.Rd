@@ -35,15 +35,15 @@ See the cited articles for more details.
 }
 
 \value{
-    A function that returns the estimated density at any given point.
+A function that returns the estimated density at any given point.
 }
 
 \references{
-Jones, M. C. and Henderson, D. A. (2007). \emph{Kernel-Type Density Estimation on the Unit Interval}.
-Biometrika, \bold{94}(4), pp. 977-984.
+Jones, M. C. and Henderson, D. A. (2007). \emph{Kernel-Type Density Estimation on the Unit
+Interval}. Biometrika, \bold{94}(4), pp. 977-984.
 
-Chen, S. X. (1999). \emph{A beta kernel estimation for density functions}. Computational Statistics and Data
-Analysis, \bold{31}(2), pp. 131-145.
+Chen, S. X. (1999). \emph{A beta kernel estimation for density functions}. Computational Statistics
+and Data Analysis, \bold{31}(2), pp. 131-145.
 }
 
 \seealso{
@@ -59,5 +59,6 @@ fhat <- pvaldens(x, rho = 0.9, method = "jh")
 curve(fhat(x), from = 0, to = 1)
 }
 
-\keyword{math}
 \keyword{dgraph}
+\keyword{distribution}
+\keyword{univar}

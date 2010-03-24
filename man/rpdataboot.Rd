@@ -37,9 +37,6 @@ a logarithmic normal distribution whose log-mean and log-variance are estimated 
 An array of dimension \code{c(dim(x), b)} containing column-wise bootstrap replications of \code{x}
 }
 
-\references{
-}
-
 \note{
 \code{NA}'s are propagated consistently. More precisely, only the non-\code{NA} values undergo the resampling
 and thus, missing values remain unchanged in the bootstrap replications.
@@ -61,4 +58,6 @@ x.boot.par <- rpdataboot(x, b = 50, method = "exp")
 x.boot.nonp <- rpdataboot(x, b = 50, method = "nonp")
 }
 
-\keyword{math}
+\keyword{array}
+\keyword{datagen}
+\keyword{distribution}

@@ -23,9 +23,6 @@ If the list entries do not have the same length, the shorter elements are \emph{
 A matrix whose columns contain the members of \code{x}.
 }
 
-\references{
-}
-
 \note{
 For consistency, \code{x} can also be a numeric vector or matrix. The return value is then the same as the one
 of \code{\link[base]{as.matrix}}.
@@ -45,4 +42,5 @@ x <- list(rexp(10, 0.2), rexp(7, 0.1), rexp(12, 0.5))
 x.rp <- rpdataconv(x)
 }
 
-\keyword{math}
+\keyword{array}
+\keyword{manip}

@@ -27,7 +27,14 @@ ruinprob(x, param.list, compmethod = c("dg", "exp"), flmethod = c("nonp", "exp",
 }
 
 \details{
-The classical risk process, also called Cramér-Lundberg risk process, is a stochastic model for ...
+The classical risk process, also called Cramér-Lundberg risk process, is a stochastic model for an
+insurer's surplus over time, given by
+\deqn{Y_{t} = r_{0} + ct - Z_{t},}{Y_t = r_0 + ct - Z_t,}
+where \eqn{t\geq0}{t >= 0} and where \eqn{Z_{t}}{Z_t} is a compund Poisson process.
+
+This function calculates, approximates or estimates (depending on what options are given) the
+probability of ruin in the infinite time horizon, i.e. the probability that \eqn{Y_{t}}{Y_t} ever
+falls below 0.
 
 Currently there are two options for the \code{compmethod} argument. If \code{compmethod = "exp"}, the claims
 are assumed to be from an exponential distribution. In that case, the probability of ruin is given by the
@@ -42,7 +49,11 @@ array, then the output value is an array of dimension \code{dim(x)[-1]}, see Not
 }
 
 \references{
-Dufresne, F. and Gerber, H.-U. (1990) \emph{}.
+Dufresne, F. and Gerber, H.-U. (1989) \emph{Three Methods to Calculate the Probability of Ruin}.
+ASTIN Bulletin \bold{19}(1), pp. 71-90.
+
+Baumgartner, B. and Gatto, R. (2010) \emph{A Bootstrap Test for the Probability of Ruin in the
+Compound Poisson Risk Process}. ASTIN Bulletin, \bold{40}(1), to appear.
 }
 
 \note{
@@ -70,3 +81,4 @@ ruinprob(10, reserve = 100, loading = 0.2, flmethod = 'exp', compmethod = 'exp')
 }
 
 \keyword{math}
+\keyword{nonparametric}

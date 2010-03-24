@@ -43,4 +43,7 @@ See \code{\link{rpdataconv}} for converting an existing dataset to a matrix, and
 x <- rpdatasim(n = 10, replications = 5, rexp, rate = 1/10)
 }
 
-\keyword{math}
+\keyword{array}
+\keyword{datagen}
+\keyword{distribution}
+\keyword{internal}
