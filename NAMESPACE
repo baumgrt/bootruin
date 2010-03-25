@@ -1,11 +1,7 @@
 export(
     pvaldens,
     pvaldistance,
-    rpdataboot,
-    rpdataconv,
-    rpjack,
-    rppvalue,
-    rpteststat,
-    ruinprob
+    ruinprob,
+    ruinprob.test
 )
 import(stats)

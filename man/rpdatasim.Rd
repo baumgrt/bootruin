@@ -18,14 +18,8 @@ rpdatasim(n, replications, rdist, ...)
     \item{\dots}{Further arguments for \code{rdist}}
 }
 
-\details{
-}
-
 \value{
 A numeric matrix with \code{n} rows and \code{replications} columns.
-}
-
-\references{
 }
 
 \note{
@@ -40,7 +34,7 @@ See \code{\link{rpdataconv}} for converting an existing dataset to a matrix, and
 \examples{
 # Generate 5 independent samples of size 10 from
 # an exponential distribution with mean 10
-x <- rpdatasim(n = 10, replications = 5, rexp, rate = 1/10)
+x <- bootruin:::rpdatasim(n = 10, replications = 5, rexp, rate = 1/10)
 }
 
 \keyword{array}

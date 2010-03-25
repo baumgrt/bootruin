@@ -13,10 +13,10 @@ pvaldens(x, bw, rho, method = c("jh", "chen"))
 }
 
 \arguments{
-    \item{x}{A numeric vector of data points between 0 and 1}
-    \item{bw}{The bandwidth used for the density estimation}
-    \item{rho}{The correlation coefficient, only used if \code{method = "jh"}}
-    \item{method}{A string determining the kernel function that is used, see Details.}
+    \item{x}{a numeric vector of data points between 0 and 1.}
+    \item{bw}{a number indicating the bandwidth used for the density estimation.}
+    \item{rho}{a number determining the correlation coefficient, only used if \code{method = "jh"}}
+    \item{method}{a character string determining the kernel function that is used, see Details.}
 }
 
 \details{
@@ -25,11 +25,10 @@ estimation.  Since the support of the estimated function is bounded, those kerne
 location-dependent.
 
 If \code{method = "jh"}, a Gaussian copula-based kernel function according to Jones and Henderson
-(2007) is used.  In this case the bandwidth can either be specified directly or as correlation
-coefficient: If \eqn{\rho>0}{rho > 0} denotes the correlation coefficient and \eqn{h>0}{h > 0} the
-bandwidth, then \deqn{h^2=1-\rho}{h^2 = 1 - rho}. Since the correlation coefficient has an easier
-interpretation than the bandwidth parameter, it can be provided as an function argument instead of
-the latter.
+(2007) is used. In this case the bandwidth can either be specified directly or as correlation
+coefficient: if \eqn{\rho>0}{rho > 0} denotes the correlation coefficient and \eqn{h>0}{h > 0} the
+bandwidth, then \eqn{h^2=1-\rho}{h^2 = 1 - rho}. Note that \code{rho} and \code{bw} are mutually
+exclusive.
 
 For \code{method = "chen"}, the kernel function is based on a beta density, according to Chen
 (1999).
@@ -38,7 +37,8 @@ See the cited articles for more details.
 }
 
 \value{
-A function that returns the estimated density at any given point.
+A function with a single vector-valued argument that returns the estimated density at any given
+point(s).
 }
 
 \references{
@@ -59,7 +59,9 @@ require(graphics)
 x <- rbeta(100, 2, 5)
 fhat <- pvaldens(x, rho = 0.9, method = "jh")
 
-curve(fhat(x), from = 0, to = 1)
+hist(x, freq = FALSE, xlim = c(0, 1))
+curve(fhat(x), from = 0, to = 1, add = TRUE, col = 2)
+box()
 }
 
 \keyword{dgraph}

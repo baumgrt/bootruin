@@ -53,12 +53,13 @@ resampling and thus, missing values remain unchanged in the bootstrap replicatio
 x <- matrix(rexp(50), nrow = 10, ncol = 5)
 
 # Create (parametric) bootstrap replications
-x.boot.par <- rpdataboot(x, b = 50, method = "exp")
+x.boot.par <- bootruin:::rpdataboot(x, b = 50, method = "exp")
 
 # Create (non-parametric) bootstrap replications
-x.boot.nonp <- rpdataboot(x, b = 50, method = "nonp")
+x.boot.nonp <- bootruin:::rpdataboot(x, b = 50, method = "nonp")
 }
 
 \keyword{array}
 \keyword{datagen}
 \keyword{distribution}
+\keyword{internal}

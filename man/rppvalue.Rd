@@ -57,8 +57,6 @@ errors.
 multiple testing.
 }
 
-\examples{
-}
-
 \keyword{htest}
 \keyword{nonparametric}
+\keyword{internal}

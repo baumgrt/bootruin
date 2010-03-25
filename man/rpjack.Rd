@@ -49,9 +49,6 @@ value for the \code{interval} argument of \code{ruinprob}.
 \code{\link{ruinprob}} for valid options that can be used for \code{\dots}.
 }
 
-\examples{
-}
-
-\keyword{math}
 \keyword{nonparametric}
 \keyword{distribution}
+\keyword{internal}

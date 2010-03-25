@@ -40,8 +40,9 @@ See \code{\link{rpdatasim}} for creating a similar data matrix with simulated da
 x <- list(rexp(10, 0.2), rexp(7, 0.1), rexp(12, 0.5))
 
 # Write x into a matrix that can be further processed
-x.rp <- rpdataconv(x)
+x.rp <- bootruin:::rpdataconv(x)
 }
 
 \keyword{array}
 \keyword{manip}
+\keyword{internal}

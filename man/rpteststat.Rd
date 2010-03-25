@@ -17,10 +17,10 @@ rpteststat(x, x.null, se)
 }
 
 \details{
-This function centers and rescales the observed probabilities of ruin in a way that they can be
-further processed by \code{\link{rppvalue}}. This latter computes p-values for the test with the
-null hypothesis that the probability of ruin is equal to \code{x.null} versus the one-sided
-alternative that probability of ruin is smaller than \code{x.null}
+This function studentizes (i.e., centers and rescales) the observed probabilities of ruin in a way
+that they can be further processed by \code{\link{rppvalue}}. This latter computes p-values for the
+test with the null hypothesis that the probability of ruin is equal to \code{x.null} versus the
+one-sided alternative that probability of ruin is smaller than \code{x.null}
 
 There are two possible scenarios how to use this function:
 
@@ -49,8 +49,6 @@ See \code{\link{ruinprob}} on how to obtain the estimators of the probabilities 
 \code{\link{rppvalue}} on how to compute the p-values of the test described here.
 }
 
-\examples{
-}
-
 \keyword{htest}
 \keyword{nonparametric}
+\keyword{internal}
