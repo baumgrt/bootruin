@@ -73,7 +73,7 @@ x <- rexp(50, 0.1)
 # 0.1 using a bootstrap test with 100 bootstrap replications.
 ruinprob.test(
     x = x, prob.null = 0.10, type = "bootstrap",
-    loading = 0.2, reserve = 100, interval = 2,
+    loading = 0.2, reserve = 100, interval = 1,
     bootmethod = "nonp", nboot = 100
 )
 
