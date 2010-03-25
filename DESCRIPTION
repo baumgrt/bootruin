@@ -1,7 +1,7 @@
 Package: bootruin
 Type: Package
 Title: A bootstrap test for the probability of ruin in the classical risk process
-Version: 1.0-133
+Version: 1.0-137
 Date: 2010-03-16
 Author: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>
 Maintainer: Benjamin Baumgartner <benjamin.baumgartner@stat.unibe.ch>
