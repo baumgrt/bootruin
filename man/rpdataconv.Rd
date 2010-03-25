@@ -3,7 +3,8 @@
 \title{Convert a list of numerics to a matrix}
 
 \description{
-This function converts a list whose members are numeric vectors (possibly of different length) to a matrix.
+This function converts a list whose members are numeric vectors (possibly of different length) to a
+matrix.
 }
 
 \usage{
@@ -15,8 +16,8 @@ rpdataconv(x)
 }
 
 \details{
-If the list entries do not have the same length, the shorter elements are \emph{not} recycled, but filled with
-\code{NA} instead.
+If the list entries do not have the same length, the shorter elements are \emph{not} recycled, but
+filled with \code{NA} instead.
 }
 
 \value{
@@ -24,8 +25,8 @@ A matrix whose columns contain the members of \code{x}.
 }
 
 \note{
-For consistency, \code{x} can also be a numeric vector or matrix. The return value is then the same as the one
-of \code{\link[base]{as.matrix}}.
+For consistency, \code{x} can also be a numeric vector or matrix. The return value is then the same
+as the one of \code{\link[base]{as.matrix}}.
 }
 
 \seealso{

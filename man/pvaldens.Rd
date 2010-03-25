@@ -3,9 +3,9 @@
 \title{Density estimation of data in the unit interval}
 
 \description{
-This function computes density estimators for densities with the unit interval as support.  One example of
-data with such a density are p-values.  Currently, two methods are implemented that differ in the kernel
-function used for estimation.
+This function computes density estimators for densities with the unit interval as support.  One
+example of data with such a density are p-values.  Currently, two methods are implemented that
+differ in the kernel function used for estimation.
 }
 
 \usage{
@@ -20,16 +20,19 @@ pvaldens(x, bw, rho, method = c("jh", "chen"))
 }
 
 \details{
-Depending on which \code{method} is selected, a different kernel function is used for the estimation.  Since
-the support of the estimated function is bounded, those kernel functions are location-dependent.
+Depending on which \code{method} is selected, a different kernel function is used for the
+estimation.  Since the support of the estimated function is bounded, those kernel functions are
+location-dependent.
 
-If \code{method = "jh"}, a Gaussian copula-based kernel function according to Jones and Henderson (2007) is
-used.  In this case the bandwidth can either be specified directly or as correlation coefficient: If
-\eqn{\rho>0}{rho > 0} denotes the correlation coefficient and \eqn{h>0}{h > 0} the bandwidth, then
-\deqn{h^2=1-\rho}{h^2 = 1 - rho}. Since the correlation coefficient has an easier interpretation than the
-bandwidth parameter, it can be provided as an function argument instead of the latter.
+If \code{method = "jh"}, a Gaussian copula-based kernel function according to Jones and Henderson
+(2007) is used.  In this case the bandwidth can either be specified directly or as correlation
+coefficient: If \eqn{\rho>0}{rho > 0} denotes the correlation coefficient and \eqn{h>0}{h > 0} the
+bandwidth, then \deqn{h^2=1-\rho}{h^2 = 1 - rho}. Since the correlation coefficient has an easier
+interpretation than the bandwidth parameter, it can be provided as an function argument instead of
+the latter.
 
-For \code{method = "chen"}, the kernel function is based on a beta density, according to Chen (1999).
+For \code{method = "chen"}, the kernel function is based on a beta density, according to Chen
+(1999).
 
 See the cited articles for more details.
 }

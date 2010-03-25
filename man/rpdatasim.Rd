@@ -3,8 +3,8 @@
 \title{Simulating data, shaped into a matrix}
 
 \description{
-This is a wrapper function for simulating data that have the correct structure for further processing with
-\code{\link{rpdataboot}}.
+This is a wrapper function for simulating data that have the correct structure for further
+processing with \code{\link{rpdataboot}}.
 }
 
 \usage{

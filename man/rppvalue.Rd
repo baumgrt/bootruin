@@ -3,7 +3,8 @@
 \title{P-values for the test of the probability of ruin}
 
 \description{
-This function provides p-values for the test of the probability of ruin using one of two different methods.
+This function provides p-values for the test of the probability of ruin using one of two different
+methods.
 }
 
 \usage{
