@@ -15,7 +15,7 @@ See the reference for more information.
 
 \references{
 Baumgartner, B. and Gatto, R. (2010) \emph{A Bootstrap Test for the Probability of Ruin in the
-Compound Poisson Risk Process}. ASTIN Bulletin, \bold{40}(1), to appear.
+Compound Poisson Risk Process}. To appear.
 }
 
 
