@@ -6,7 +6,7 @@ rppvalue <- function(x, method = c("bootstrap", "normal"), x.boot){
         warning(paste("The argument x.boot is ignored for method = ", method, ".", sep = ""))
     }
     switch(method,
-        normal = pnorm(q = x, mean = 0, sd = 1, lower.tail = FALSE, log.p = FALSE),
+        normal = pnorm(q = x, mean = 0, sd = 1, lower.tail = TRUE, log.p = FALSE),
         bootstrap = {
             stopifnot(!missing(x.boot))
             stopifnot(is.numeric(x.boot))
