@@ -31,7 +31,7 @@ ruinprob <- function(x, param.list, compmethod = c("dg", "exp"), flmethod = c("n
               ...)
     } else {
         x <- as.vector(x)
-        x <- x[!is.finite(x)]
+        x <- x[is.finite(x)]
 
         compmethod <- match.arg(compmethod)
         flmethod   <- match.arg(flmethod)
