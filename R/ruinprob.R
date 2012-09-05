@@ -1,4 +1,4 @@
-ruinprob <- function(x, param.list, compmethod = c("dg", "exp"), flmethod = c("nonp", "exp", "lnorm", "custom"), reserve, loading, fl = NA, interval = 0.5, ...){
+ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('nonp', 'exp', 'lnorm', 'custom'), reserve, loading, fl = NA, interval = 0.5, ...) {
     stopifnot(is.numeric(x))
 
     if (!missing(param.list) && is.list(param.list)) {
@@ -36,11 +36,11 @@ ruinprob <- function(x, param.list, compmethod = c("dg", "exp"), flmethod = c("n
         compmethod <- match.arg(compmethod)
         flmethod   <- match.arg(flmethod)
 
-        if (flmethod == "custom") {
+        if (flmethod == 'custom') {
             stopifnot(is.function(fl))
         } else {
             if (is.function(fl)) {
-                warning(paste("The option 'fl' is ignored for this method (flmethod = '", flmethod, "').", sep = ""))
+                warning(paste("The option 'fl' is ignored for this method (flmethod = '", flmethod, "').", sep = ''))
             }
         }
 
@@ -57,7 +57,7 @@ ruinprob <- function(x, param.list, compmethod = c("dg", "exp"), flmethod = c("n
                     mysigma <- sd(lx)
                     myseq   <- seq.int(from = 0.0, by = interval, length.out = num)
                 } else {
-                    myseq <- seq.int(from = 0.0, by = interval, length.out = num + 1L)
+                    myseq   <- seq.int(from = 0.0, by = interval, length.out = num + 1L)
                 }
 
                 h.l <- switch(
@@ -92,14 +92,12 @@ ruinprob <- function(x, param.list, compmethod = c("dg", "exp"), flmethod = c("n
                         return(psi.0 * (1.0 + (1.0 - h.l[1L])/(1.0 - psi.0 * h.l[1L])) / 2.0)
                     }
                 } else {
-                    .C(
-                        'rplimits',
-                        h.l   = as.double(h.l),
-                        #h.u  = as.double(h.u),
-                        psi.0 = as.double(psi.0),
-                        num   = as.integer(num),
-                        rp    = double(1L)
-                    )$rp
+                    .C('rplimits',
+                       h.l   = as.double(h.l),
+                       #h.u  = as.double(h.u),
+                       psi.0 = as.double(psi.0),
+                       num   = as.integer(num),
+                       rp    = double(1L))$rp
                 }
             }
         )
