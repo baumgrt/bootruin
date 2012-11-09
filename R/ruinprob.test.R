@@ -28,7 +28,7 @@ ruinprob.test <- function(x, prob.null, type = c("bootstrap", "normal"), nboot, 
 
     structure(
         list(statistic   = structure(teststat, names = "T"),
-             parameter   = unlist(ruinargs[sapply(ruinargs, is.numeric)]),
+             parameter   = unlist(ruinargs[vapply(ruinargs, is.numeric, logical(1L))]),
              p.value     = switch(type,
                   normal    = rppvalue(teststat, "normal"),
                   bootstrap = rppvalue(teststat, "bootstrap", teststat.boot)),
