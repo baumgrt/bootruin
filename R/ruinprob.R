@@ -20,7 +20,7 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
 
     if (is.array(x)) {
         apply(X          = x,
-              MARGIN     = 2L:length(dim(x)),
+              MARGIN     = seq_along(dim(x))[-1L],
               FUN        = ruinprob,
               compmethod = compmethod,
               flmethod   = flmethod,
@@ -45,7 +45,7 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
         }
 
         switch(compmethod,
-            #exp = 1 / (1 + loading) * exp(-reserve * loading / (mean(x) * (1 + loading))),
+            #exp = 1.0 / (1.0 + loading) * exp(-reserve * loading / (mean(x) * (1.0 + loading))),
             exp = dexp(reserve * loading / mean(x), 1.0 / (1.0 + loading)),
             dg  = {
                 psi.0 <- 1.0 / (1.0 + loading)
@@ -65,13 +65,13 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
                     nonp   = diff(sapply(X   = myseq,
                                          FUN = function(myarg){
                                              sum(pmin(myarg, x))
-                                         }) / sum(x)),
-                    #exp   = diff(pexp(myseq, rate = 1 / mean(x), lower.tail = TRUE, log.p = FALSE)),
+                                         })) / sum(x),
+                    #exp   = diff(pexp(myseq, rate = 1.0 / mean(x), lower.tail = TRUE, log.p = FALSE)),
                     exp    = diff(pexp(myseq, 1.0 / mean(x))),
                     lnorm  = sapply(X   = myseq,
                                     FUN = function(x) {
                                         exp(-mymu - mysigma^2.0 / 2.0) *
-                                        integrate(f          = stats::plnorm,
+                                        integrate(f          = plnorm,
                                                   lower      = x,
                                                   upper      = x + interval,
                                                   meanlog    = mymu,
@@ -81,13 +81,13 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
                     custom = diff(sapply(myseq, fl, ...))
                 )
 
-                #h.u <- c(0, h.l)
+                #h.u <- c(0.0, h.l)
 
                 if (reserve < interval) {
                     if (reserve == 0.0) {
                         return(psi.0)
                     } else {
-                        #lower.limit <- 1 - f.l[1]
+                        #lower.limit <- 1.0 - f.l[1L]
                         #upper.limit <- psi.0
                         return(psi.0 * (1.0 + (1.0 - h.l[1L])/(1.0 - psi.0 * h.l[1L])) / 2.0)
                     }
