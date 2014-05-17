@@ -66,7 +66,6 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
                                          FUN = function(myarg){
                                              sum(pmin(myarg, x))
                                          })) / sum(x),
-                    #exp   = diff(pexp(myseq, rate = 1.0 / mean(x), lower.tail = TRUE, log.p = FALSE)),
                     exp    = diff(pexp(myseq, 1.0 / mean(x))),
                     lnorm  = sapply(X   = myseq,
                                     FUN = function(x) {
