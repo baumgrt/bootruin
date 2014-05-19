@@ -81,6 +81,7 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
                 )
 
                 #h.u <- c(0.0, h.l)
+                #h.u <- c(0.0, head(h.l, -1L))
 
                 if (reserve < interval) {
                     if (reserve == 0.0) {
@@ -94,6 +95,7 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
                     .C('rplimits',
                        h.l   = as.double(h.l),
                        #h.u  = as.double(h.u),
+                       h.u <- as.double(c(0.0, head(h.l, -1L))),
                        psi.0 = as.double(psi.0),
                        num   = as.integer(num),
                        rp    = double(1L))$rp
