@@ -20,7 +20,8 @@ ruinprob <- function(x, param.list, compmethod = c('dg', 'exp'), flmethod = c('n
 
     if (is.array(x)) {
         apply(X          = x,
-              MARGIN     = seq_along(dim(x))[-1L],
+              MARGIN     = head(seq_along(dim(x)), -1L),
+              #MARGIN     = seq_along(dim(x))[-1L],
               FUN        = ruinprob,
               compmethod = compmethod,
               flmethod   = flmethod,
