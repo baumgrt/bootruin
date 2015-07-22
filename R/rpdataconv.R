@@ -17,7 +17,7 @@ rpdataconv <- function(x) {
 #                 x.fill <- lapply(max.len - x.len, rep.int, x = NA_real_)
 #                 x      <- mapply(FUN = c, x, x.fill)
 #                 return(unname(as.matrix(as.data.frame(x))))
-                return(as.matrix(unname(vapply(x, `length<-`, max.len, numeric(max.len)))))
+                return(as.matrix(unname(vapply(x, `length<-`, numeric(max.len), max.len))))
             }
         }
     }
